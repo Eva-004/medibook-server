@@ -3,6 +3,8 @@ import cors from "cors";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth.js";
 import doctorRoutes from "./routes/doctor.routes.js";
+import appointmentRoutes from "./routes/appointment.routes.js";
+
 
 const app = express();
 
@@ -25,5 +27,6 @@ app.get("/api/health", (_req, res) => {
     });
 });
 app.use("/api/doctors", doctorRoutes);
+app.use("/api/appointments", appointmentRoutes);
 
 export default app;

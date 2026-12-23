@@ -10,6 +10,9 @@ export interface Doctor {
     consultationFee: number;
     bio: string;
     image?: string;
+     chamber?: string;
+    availableDays?: string[];
+    timeSlots?: string[];
     createdAt: Date;
     updatedAt: Date;
 }
