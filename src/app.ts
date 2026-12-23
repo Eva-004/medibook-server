@@ -1,22 +1,29 @@
 import express from "express";
 import cors from "cors";
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "./lib/auth.js";
+import doctorRoutes from "./routes/doctor.routes.js";
 
 const app = express();
 
 app.use(
-  cors({
-    origin: process.env.CLIENT_URL,
-    credentials: true,
-  })
+    cors({
+        origin: process.env.CLIENT_URL,
+        credentials: true,
+    })
 );
+
+// Better Auth needs the original request body.
+app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 
 app.get("/api/health", (_req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "MediBook Server is Running",
-  });
+    res.status(200).json({
+        success: true,
+        message: "MediBook Server is Running",
+    });
 });
+app.use("/api/doctors", doctorRoutes);
 
 export default app;
