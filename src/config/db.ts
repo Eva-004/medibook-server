@@ -1,22 +1,33 @@
+
 import { MongoClient, Db } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI!);
+const uri = process.env.MONGODB_URI!;
+
+const globalForMongo = globalThis as typeof globalThis & {
+    mongoClientPromise?: Promise<MongoClient>;
+};
+
+const client = new MongoClient(uri);
+
+const clientPromise =
+    globalForMongo.mongoClientPromise ?? client.connect();
+
+globalForMongo.mongoClientPromise = clientPromise;
 
 export const db: Db = client.db(process.env.DB_NAME || "medibook");
 
-const connectDB = async () => {
-  try {
-    await client.connect();
-
-    await db.command({ ping: 1 });
-
-    console.log("MongoDB Atlas Connected Successfully");
-  } catch (error) {
-    console.error("MongoDB Connection Failed:", error);
-    process.exit(1);
-  }
-};
-
 export { client };
+
+const connectDB = async () => {
+    try {
+        await clientPromise;
+        await db.command({ ping: 1 });
+
+        console.log("MongoDB Atlas Connected Successfully");
+    } catch (error) {
+        console.error("MongoDB Connection Failed:", error);
+        throw error;
+    }
+};
 
 export default connectDB;
