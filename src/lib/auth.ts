@@ -14,9 +14,18 @@ export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
 
   // Allow requests from the frontend.
-    trustedOrigins: [
-        process.env.CLIENT_URL!,
-    ],
+  trustedOrigins: [
+    process.env.CLIENT_URL!,
+  ],
+
+  advanced: {
+    defaultCookieAttributes: {
+      sameSite: "none",
+      secure: true,
+      httpOnly: true,
+    },
+  },
+
 
   emailAndPassword: {
     enabled: true,
@@ -29,16 +38,16 @@ export const auth = betterAuth({
     },
   },
 
-    user: {
-        additionalFields: {
-            role: {
-                type: "string",
-                required: false,
-                defaultValue: "patient",
-                input: false,
-            },
-        },
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "patient",
+        input: false,
+      },
     },
+  },
 
-    plugins: [jwt()],
+  plugins: [jwt()],
 });
