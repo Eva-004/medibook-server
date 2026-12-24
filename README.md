@@ -7,10 +7,10 @@ The backend manages authentication, doctor profiles, appointments, payments, rol
 
 ## Live Links
 
-- **Live Backend:** [Add Server Live URL]
-- **Live Client:** [Add Client Live URL]
-- **Server Repository:** [Add Server GitHub URL]
-- **Client Repository:** [Add Client GitHub URL]
+- **Live Backend:** https://medibook-server.vercel.app/
+- **Live Client:**  https://medibook-three-lake.vercel.app/
+- **Server Repository:** https://github.com/Eva-004/medibook-server
+- **Client Repository:** https://github.com/Eva-004/medibook
 
 ## User Roles
 
@@ -172,7 +172,7 @@ Never commit the `.env` file or expose secret keys in the frontend.
 
 ```bash
 # Clone the repository
-git clone [SERVER_REPOSITORY_URL]
+git clone https://github.com/Eva-004/medibook-server.git
 
 # Go to the project directory
 cd medibook-server
@@ -191,16 +191,16 @@ http://localhost:5000
 ## Test Login Credentials
 
 ### Admin
-- Email: [ADMIN_EMAIL]
-- Password: [ADMIN_PASSWORD]
+- Email: admin@gmail.com
+- Password: Admin1234
 
 ### Doctor
-- Email: [DOCTOR_EMAIL]
-- Password: [DOCTOR_PASSWORD]
+- Email: doctor@gmail.com
+- Password: Doctor1234
 
 ### Patient
-- Email: [PATIENT_EMAIL]
-- Password: [PATIENT_PASSWORD]
+- Email: test@gmail.com
+- Password: Test1234
 
 ## Design Decision
 
