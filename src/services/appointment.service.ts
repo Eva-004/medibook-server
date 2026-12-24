@@ -47,6 +47,7 @@ export const createAppointment = async (
         doctorId: doctor.userId,
         patientId,
         status: "pending" as const,
+        paymentStatus: "unpaid" as const,
         createdAt: new Date(),
         updatedAt: new Date(),
     };

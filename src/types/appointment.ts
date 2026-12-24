@@ -8,6 +8,7 @@ export interface Appointment {
     appointmentDate: string;
     timeSlot: string;
     reason: string;
+    paymentStatus?: "unpaid" | "paid";
     status: "pending" | "approved" | "rejected" | "completed";
     createdAt: Date;
     updatedAt: Date;
