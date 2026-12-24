@@ -1,3 +1,4 @@
+import { ObjectId } from "mongodb";
 import { db } from "../config/db.js";
 import { paymentCollection } from "../models/payment.model.js";
 
@@ -86,13 +87,28 @@ export const getAllPayments = async () => {
         ),
     ];
 
+    const objectIds = userIds
+        .filter((id) => ObjectId.isValid(id))
+        .map((id) => new ObjectId(id));
+
     const users = await db.collection("user")
-        .find({ id: { $in: userIds } })
+        .find({
+            $or: [
+                { id: { $in: userIds } },
+                { _id: { $in: objectIds } },
+            ],
+        })
         .toArray();
 
-    const userMap = new Map(
-        users.map((user) => [user.id, user])
-    );
+    const userMap = new Map<string, any>();
+
+    users.forEach((user) => {
+        if (user.id) {
+            userMap.set(user.id, user);
+        }
+
+        userMap.set(user._id.toString(), user);
+    });
 
     return payments.map((payment) => ({
         ...payment,
